@@ -1,0 +1,19 @@
+---
+layout: default
+---
+{{ content }}
+<ul class="post-list">
+  {% for post in site.posts %}
+    <li class="post-item">
+      <a class="post-thumb" href="{{ post.url | relative_url }}">
+        {% if post.thumbnail %}
+          <img src="{{ post.thumbnail | relative_url }}" alt="" loading="lazy">
+        {% endif %}
+      </a>
+      <div class="post-body">
+          <span>{{ post.date | date: "%Y-%m-%d" }}</span><br>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </div>
+    </li>
+  {% endfor %}
+</ul>
